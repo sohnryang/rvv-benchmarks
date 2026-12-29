@@ -67,7 +67,7 @@ void matmul_vector(const std::uint32_t *__restrict__ a,
                     vec_b = K == 1 ? __riscv_vle32_v_u32m2(ptr_b, vl)
                                    : __riscv_vlse32_v_u32m2(
                                          ptr_b, sizeof(std::uint32_t) * K, vl);
-        vec_s = __riscv_vmacc_vv_u32m2(vec_s, vec_a, vec_b, vl);
+        vec_s = __riscv_vmacc_vv_u32m2_tu(vec_s, vec_a, vec_b, vl);
         leftover -= vl;
         ptr_a += vl;
         ptr_b += vl * K;
